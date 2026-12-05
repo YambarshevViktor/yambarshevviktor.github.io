@@ -172,6 +172,189 @@ video {
   text-align: center;
 }
 
+#ai-projects {
+  scroll-margin-top: 80px;
+}
+
+.apps {
+  margin: 1.5rem 0;
+  width: 100%;
+  margin-left: 0;
+}
+
+.divider + h2.year {
+  margin-top: 1.5rem;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  padding: 0.9rem 0.9rem 1.1rem;
+  text-decoration: none;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+.app-rusub {
+  background: #141a22;
+}
+
+.app-subcom {
+  background: #1d1416;
+}
+
+.app-videom {
+  background: linear-gradient(180deg, #b06aa4 0%, #7a5fb0 45%, #4f63c8 100%);
+}
+
+.app-cinemaflow {
+  background: linear-gradient(180deg, #8a6d84 0%, #5f7fb8 55%, #4da37a 100%);
+}
+
+.project-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.app-name {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #8a8a8a;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+.app-videom .app-name,
+.app-cinemaflow .app-name {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.app-desc {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #fff;
+  text-wrap: pretty;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-window {
+  position: relative;
+  width: min(1100px, 92vw);
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background: #222;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.modal-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.modal-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4a4a4a;
+  display: block;
+}
+
+.modal-url {
+  flex: 1;
+  background: #121212;
+  border-radius: 6px;
+  padding: 0.25rem 0.7rem;
+  font-size: 1rem;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-open {
+  flex-shrink: 0;
+  font-size: var(--font-size-small);
+}
+
+.modal-close {
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  color: #aaa;
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.modal-close:hover {
+  color: var(--color-text);
+}
+
+.modal-window iframe {
+  width: 100%;
+  height: 70vh;
+  border: 0;
+  background: #fff;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .apps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
@@ -198,5 +381,33 @@ video {
   video {
     width: 120%;
     margin: 0 -2em;
+  }
+
+  .apps {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .apps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .app-card {
+    min-height: 300px;
+    padding: 0.7rem 0.7rem 1rem;
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .app-desc {
+    font-size: 1rem;
+  }
+
+  .app-name {
+    font-size: 1rem;
   }
 }

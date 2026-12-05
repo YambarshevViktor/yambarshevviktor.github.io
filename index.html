@@ -45,7 +45,8 @@
           <li>Основной рабочий инструмент Фигма</li>
           <li>При необходимости могу открыть Фотошоп и Иллюстратор</li>
           <li>Есть опыт работы в датавраппер, флоуриш и табло</li>
-          <li>Знаком с фронтедом и нейросетями — <a href="https://rusub.pages.dev/" target="_blank" class="link secondary">rusub</a></li>
+          <li>Знаком с фронтедом и нейросетями</li>
+          <li><a href="#ai-projects" class="link secondary">ии-проекты ↓</a></li>
         </ul>
 
         <div class="divider"></div>
@@ -109,6 +110,82 @@
 
         <h2>2018…2021</h2>
         <p>Изучение дизайна, учёба в вузе, поиск себя и умных источников, разные задачки на фрилансе.</p>
+
+        <div class="divider"></div>
+
+        <h2 class="year">2026</h2>
+        <p id="ai-projects">ии-проекты</p>
+        <div class="apps">
+          <div class="apps-grid">
+            <a href="https://rusub.pages.dev/" target="_blank" rel="noopener" class="app-card app-rusub" data-modal="rusub.pages.dev">
+              <img src="images/rusub-icon.svg" alt="" class="project-icon">
+              <span class="app-desc">Русские субтитры, которые перевели и&nbsp;оформили люди, а&nbsp;не нейросети.</span>
+              <span class="app-name">rusub</span>
+            </a>
+            <a href="https://subcompare.pages.dev/" target="_blank" rel="noopener" class="app-card app-subcom" data-modal="subcompare.pages.dev">
+              <img src="images/subcom-icon.svg" alt="" class="project-icon">
+              <span class="app-desc">Сравнивает русские субтитры и&nbsp;определяет, какой вариант предпочтительнее.</span>
+              <span class="app-name">subcom</span>
+            </a>
+            <a href="https://github.com/YambarshevViktor/video-manager" target="_blank" rel="noopener" class="app-card app-videom">
+              <img src="images/videom-icon.png" alt="" class="project-icon">
+              <span class="app-desc">Расширение для HDRezka и&nbsp;зеркал: само выбирает лучшее качество, ставит скорость, скачивает и&nbsp;добавляет субтитры.</span>
+              <span class="app-name">videom</span>
+            </a>
+            <a href="https://github.com/YambarshevViktor/cinemaflow" target="_blank" rel="noopener" class="app-card app-cinemaflow">
+              <img src="images/cinemaflow-icon.png" alt="" class="project-icon">
+              <span class="app-desc">Панель на&nbsp;странице фильма: онлайн-кинотеатры, базы и&nbsp;торренты в&nbsp;одном месте. Один клик вместо десяти вкладок.</span>
+              <span class="app-name">cinemaflow</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="modal" id="site-modal" hidden>
+          <div class="modal-backdrop" data-close></div>
+          <div class="modal-window" role="dialog" aria-modal="true">
+            <div class="modal-bar">
+              <span class="modal-dots"><i></i><i></i><i></i></span>
+              <span class="modal-url" id="modal-url">сайт</span>
+              <a href="#" id="modal-open" target="_blank" rel="noopener" class="link secondary modal-open">открыть ↗</a>
+              <button type="button" class="modal-close" data-close>закрыть ×</button>
+            </div>
+            <iframe id="modal-frame" title="предпросмотр сайта" loading="lazy" src=""></iframe>
+          </div>
+        </div>
+        <script>
+        (function () {
+          var modal = document.getElementById('site-modal');
+          var frame = document.getElementById('modal-frame');
+          var urlLabel = document.getElementById('modal-url');
+          var openLink = document.getElementById('modal-open');
+          var isMobile = function () { return window.matchMedia('(max-width: 768px)').matches; };
+          function openModal(url, label) {
+            frame.src = url;
+            urlLabel.textContent = label || url;
+            openLink.href = url;
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+          }
+          function closeModal() {
+            frame.src = '';
+            modal.hidden = true;
+            document.body.style.overflow = '';
+          }
+          document.querySelectorAll('.app-card[data-modal]').forEach(function (card) {
+            card.addEventListener('click', function (e) {
+              if (isMobile()) return;
+              e.preventDefault();
+              openModal(card.href, card.getAttribute('data-modal'));
+            });
+          });
+          modal.addEventListener('click', function (e) {
+            if (e.target.closest('[data-close]')) closeModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) closeModal();
+          });
+        })();
+        </script>
 
         <div class="divider"></div>
 
