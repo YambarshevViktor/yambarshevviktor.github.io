@@ -356,7 +356,7 @@ video {
   display: block;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1600px) {
   .apps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
